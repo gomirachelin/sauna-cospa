@@ -1,30 +1,59 @@
 /* サウナ大学の個別ページ。scripts/build_daigaku_pages.py が読み込む */
-.crumbs{font-size:13px;color:var(--cream-dim);margin:0 0 14px;line-height:1.7}
+.entry{max-width:44rem}
+.entry-body{font-size:17px;line-height:1.85}
+.entry-body p,.entry-body li,.entry-body dd{max-width:var(--measure)}
+.crumbs{font-size:13px;color:var(--cream-dim);margin:0 0 18px;line-height:1.7;text-align:left}
 .crumbs a{color:var(--gold)}
-.lesson-kicker{font-family:var(--label);letter-spacing:.16em;font-size:12px;color:var(--gold);margin:0 0 8px}
-.entry-body .note{border-left:3px solid var(--gold);background:rgba(212,160,23,.08);padding:12px 16px;margin:0 0 1em;border-radius:0 8px 8px 0}
-.entry-body .note.warn{border-left-color:#c4503a;background:rgba(196,80,58,.12)}
-.entry-body .note.cool{border-left-color:#7eb6c9;background:rgba(126,182,201,.1)}
-.entry-body blockquote.quote{margin:0 0 1em;padding:4px 0 4px 16px;border-left:3px solid var(--gold);color:var(--cream);font-family:var(--serif)}
+.lesson-kicker{font-family:var(--latin);font-style:italic;letter-spacing:.16em;font-size:15px;color:var(--gold);margin:0 0 10px}
+.entry-body .note{
+  border:none;border-left:3px solid var(--gold);
+  background:#161310;padding:14px 16px;margin:0 0 1.4em;border-radius:0;
+  max-width:var(--measure);color:var(--text);line-height:1.8;
+}
+.entry-body .note.warn{border-left-color:#c4846a;background:#1c1412}
+.entry-body .note.cool{border-left-color:#7eb6c9;background:#121618}
+.entry-body blockquote.quote{
+  margin:0 0 1.4em;padding:4px 0 4px 16px;border-left:3px solid var(--gold);
+  color:var(--ivory);font-family:var(--serif);font-size:1.05rem;line-height:1.8;
+  max-width:var(--measure);
+}
 .entry-body blockquote.quote small{display:block;margin-top:8px;color:var(--muted);font-family:var(--body);font-size:13px}
-.statbig{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 1em}
-.statbig .s{border:1px solid var(--line);border-radius:10px;padding:14px 10px;text-align:center;background:var(--surface)}
-.statbig b{display:block;font-family:var(--serif);font-size:22px;color:var(--gold-bright);line-height:1.3}
-.statbig span{display:block;font-size:12px;color:var(--cream-dim);line-height:1.5;margin-top:4px}
-.pager{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
-.pager a{flex:1 1 240px;display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.statbig{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 1.4em;max-width:var(--measure)}
+.statbig .s{border:1px solid var(--line);border-radius:0;padding:16px 10px;text-align:center;background:var(--surface)}
+.statbig b{display:block;font-family:var(--latin);font-weight:600;font-size:26px;color:var(--gold-bright);line-height:1.2}
+.statbig span{display:block;font-size:12px;color:var(--cream-dim);line-height:1.5;margin-top:6px}
+.pager{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0;max-width:var(--measure)}
+.pager a{flex:1 1 220px;display:block;border:1px solid var(--line);border-radius:0;padding:14px 16px;background:transparent;text-decoration:none}
+.pager a:hover{border-color:var(--gold)}
 .pager a.next{text-align:right}
-.pager span{display:block;font-size:12px;color:var(--muted);letter-spacing:.08em}
-.pager b{display:block;color:var(--cream);font-weight:700;line-height:1.5}
-.related,.sources,.chapter-lessons{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:24px 0;background:var(--surface)}
-.related h2,.sources h2,.chapter-lessons h2,.quiz-static>h2{font-size:20px;border-bottom:none;margin:0 0 10px;padding:0}
+.pager span{display:block;font-family:var(--latin);font-style:italic;font-size:13px;color:var(--muted);letter-spacing:.08em}
+.pager b{display:block;color:var(--ivory);font-family:var(--serif);font-weight:700;line-height:1.5;margin-top:4px}
+.related,.sources,.chapter-lessons{
+  border:none;border-top:1px solid var(--line);border-radius:0;
+  padding:18px 0;margin:28px 0;background:transparent;max-width:var(--measure);
+}
+.related h2,.sources h2,.chapter-lessons h2,.quiz-static>h2{
+  font-size:1.25rem;border-bottom:none;margin:0 0 12px;padding:0;
+}
+.related h2::after,.sources h2::after,.chapter-lessons h2::after,.quiz-static>h2::after{
+  content:"";display:block;width:32px;height:1px;background:var(--gold);margin-top:.45em;
+}
 .sources a,.related a{display:block;margin:8px 0}
-.chapter-lessons ol{margin:0;padding-left:1.3em}
-.chapter-lessons li{margin:4px 0}
-.quiz-static{margin-top:28px;padding-top:8px;border-top:1px solid var(--line)}
-.quiz-static .mark{color:var(--gold-bright);font-weight:700}
-.fine{font-size:12.5px;color:var(--muted);line-height:1.8}
-.reading{font-family:var(--label);letter-spacing:.12em;color:var(--muted);font-size:13px;margin:0 0 14px}
+.chapter-lessons ol,.chapter-lessons ul{margin:0;padding-left:1.25em}
+.chapter-lessons li{margin:6px 0}
+.quiz-static{margin-top:32px;padding-top:8px;border-top:1px solid var(--line);max-width:var(--measure)}
+.quiz-static .mark{
+  display:inline-block;margin-left:8px;color:#14110c;background:var(--gold);
+  font-weight:700;font-size:12px;letter-spacing:.08em;padding:1px 6px;
+}
+.quiz-static ol{list-style:none;padding-left:0}
+.quiz-static ol li{
+  border:1px solid var(--line-soft);padding:8px 12px;margin:6px 0;background:#120f0c;
+}
+.fine{font-size:12.5px;color:var(--muted);line-height:1.8;max-width:var(--measure)}
+.reading{font-family:var(--latin);font-style:italic;letter-spacing:.14em;color:var(--gold);font-size:16px;margin:0 0 12px}
+.atmosphere--gloss img{height:150px}
 @media(max-width:600px){
   .pager a.next{text-align:left}
+  .entry-body{font-size:16.5px}
 }

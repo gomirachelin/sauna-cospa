@@ -76,8 +76,8 @@ SITEMAP_SKIP = {
     "category/review/index.html",
     "サウナハット-サウナマット/index.html",
 }
-# 解析タグを足さないページ（転送・確認用・元から解析なし）
-GA_SKIP = SITEMAP_SKIP
+# 画面の確認用ページにも GA4 を残す（Search Console の確認を兼ねる）。サイトマップには載せない。
+GA_SKIP = set()
 
 # サウナ大学の章データ。main() が埋める。gen_reviews から呼ぶときは空のままでよい。
 COURSE_PARTS = None
