@@ -31,6 +31,15 @@ OG_IMAGE = SITE + "assets/images/og-default.png"
 OG_ALT = "GOMIRACHELIN — コスパで選ぶ、全国サウナ正直ガイド"
 LASTMOD = "2026-11-29"
 GA_ID = "G-GTF2GM6DNJ"
+FONT_CSS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"
+ATMO_LESSON = """<figure class="atmosphere">
+<img src="/sauna-cospa/assets/images/atmosphere/stone.jpg" alt="" width="1400" height="1050" loading="lazy" decoding="async">
+<figcaption>装飾用のイメージです。実在の施設の写真ではありません。</figcaption>
+</figure>"""
+ATMO_GLOSS = """<figure class="atmosphere atmosphere--gloss">
+<img src="/sauna-cospa/assets/images/atmosphere/water.jpg" alt="" width="1400" height="1050" loading="lazy" decoding="async">
+<figcaption>装飾用のイメージです。実在の施設の写真ではありません。</figcaption>
+</figure>"""
 
 FURUSATO = PREFIX + "/サウナのふるさと納税｜実質2000円でととのう、コ/"
 REVIEWS = PREFIX + "/reviews/"
@@ -520,7 +529,7 @@ def seo_head(title, desc, canonical, graph, prev_url, next_url):
 </script>{prev}{nxt}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="{FONT_CSS}" rel="stylesheet">
 <link rel="stylesheet" href="/sauna-cospa/css/site.css">
 <link rel="stylesheet" href="/sauna-cospa/css/daigaku-lesson.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
@@ -642,6 +651,7 @@ def build_lesson_pages(data, mention_index):
             f"<h1>{text_esc(ls['title'])}</h1>",
             "</header>",
             '<div class="entry-body">',
+            ATMO_LESSON,
             render_blocks(ls["blocks"]),
             render_quiz(ls.get("quiz") or []),
             render_sources(ls.get("sources") or []),
@@ -775,6 +785,7 @@ def build_glossary_pages(data, slugs, rows, plains):
             f"<h1>{text_esc(term['t'])}</h1>",
             "</header>",
             '<div class="entry-body">',
+            ATMO_GLOSS,
             f'<p class="reading">{text_esc(term["r"])}</p>',
             f"<p>{text_esc(term['d'])}</p>",
             render_related(glossary_related(term)),

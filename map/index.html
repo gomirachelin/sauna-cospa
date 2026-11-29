@@ -61,14 +61,17 @@
   gtag('js', new Date());
   gtag('config', 'G-GTF2GM6DNJ');
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sauna-cospa/css/site.css">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Oswald:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
+.area-page, .area-page * { box-sizing: border-box; }
+.area-page p, .area-page h1, .area-page h2 { margin: 0; }
 
 body {
-  background: #0a0a0a;
-  color: #e8e2d4;
+  background: #090807;
+  color: #e6dece;
   font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif;
   -webkit-text-size-adjust: 100%;
 }
@@ -82,13 +85,13 @@ body {
 /* ===== ヘッダー ===== */
 .hd { text-align: center; margin-bottom: 24px; }
 .hd .en {
-  font-family: 'Oswald', sans-serif;
-  font-size: 11px; letter-spacing: 5px; color: #d4a017;
+  font-family: 'Cormorant Garamond', sans-serif;
+  font-size: 11px; letter-spacing: 5px; color: #d4b56a;
   margin-bottom: 6px;
 }
 .hd h1 {
-  font-family: 'Oswald', sans-serif;
-  font-size: 28px; color: #d4a017; letter-spacing: 4px; font-weight: 700;
+  font-family: 'Cormorant Garamond', sans-serif;
+  font-size: 28px; color: #d4b56a; letter-spacing: 4px; font-weight: 700;
 }
 .hd .sub { font-size: 12px; color: #a0946f; margin-top: 8px; letter-spacing: 1px; line-height: 1.6; }
 
@@ -104,10 +107,10 @@ body {
 .panel-sec { margin-bottom: 16px; }
 .panel-sec:last-child { margin-bottom: 0; }
 .panel-lbl {
-  font-family: 'Oswald', sans-serif;
+  font-family: 'Cormorant Garamond', sans-serif;
   font-size: 11px;
   letter-spacing: 2.5px;
-  color: #d4a017;
+  color: #d4b56a;
   margin-bottom: 8px;
   display: flex;
   align-items: center;
@@ -132,15 +135,15 @@ body {
   cursor: pointer;
   transition: all .16s;
 }
-.reg-btn:hover { border-color: #d4a017; color: #f5c54c; }
+.reg-btn:hover { border-color: #d4b56a; color: #e8d7a2; }
 .reg-btn.on {
-  background: linear-gradient(135deg, #d4a017, #b8922a);
-  border-color: #d4a017;
+  background: linear-gradient(135deg, #d4b56a, #b8922a);
+  border-color: #d4b56a;
   color: #0a0a0a;
   font-weight: 700;
 }
 .reg-btn small {
-  font-family: 'Oswald', sans-serif;
+  font-family: 'Cormorant Garamond', sans-serif;
   font-size: 11px;
   margin-left: 4px;
   opacity: .85;
@@ -162,18 +165,18 @@ body {
   cursor: pointer;
   transition: all .15s;
 }
-.pref-chip:hover { border-color: #d4a017; color: #f5c54c; }
+.pref-chip:hover { border-color: #d4b56a; color: #e8d7a2; }
 .pref-chip.on {
-  background: #d4a017;
-  border-color: #d4a017;
+  background: #d4b56a;
+  border-color: #d4b56a;
   color: #0a0a0a;
   font-weight: 700;
 }
 .pref-chip b {
-  font-family: 'Oswald', sans-serif;
+  font-family: 'Cormorant Garamond', sans-serif;
   font-size: 11px;
   margin-left: 3px;
-  color: #d4a017;
+  color: #d4b56a;
 }
 .pref-chip.on b { color: #0a0a0a; }
 
@@ -190,7 +193,7 @@ body {
   gap: 5px;
   background: #171510;
   border: 1px solid #38301e;
-  color: #e8e2d4;
+  color: #e6dece;
   font-size: 12px;
   font-weight: 500;
   padding: 7px 12px;
@@ -198,11 +201,11 @@ body {
   cursor: pointer;
   transition: all .15s;
 }
-.feat-chip:hover { border-color: #d4a017; }
+.feat-chip:hover { border-color: #d4b56a; }
 .feat-chip.on {
   background: rgba(212, 160, 23, .18);
-  border-color: #d4a017;
-  color: #f5c54c;
+  border-color: #d4b56a;
+  color: #e8d7a2;
   font-weight: 700;
 }
 .feat-chip.stay.on {
@@ -226,19 +229,19 @@ body {
   flex: 1 1 220px;
   background: #15130f;
   border: 1px solid #2e281b;
-  color: #e8e2d4;
+  color: #e6dece;
   padding: 9px 12px;
   border-radius: 8px;
   font-size: 13px;
   outline: none;
 }
 .search-box::placeholder { color: #6e6553; }
-.search-box:focus { border-color: #d4a017; }
+.search-box:focus { border-color: #d4b56a; }
 
 .reset-btn {
   background: #1c1913;
   border: 1px solid #4a3f28;
-  color: #d4a017;
+  color: #d4b56a;
   padding: 8px 14px;
   border-radius: 8px;
   font-size: 12px;
@@ -258,8 +261,8 @@ body {
   border-radius: 8px; cursor: pointer; transition: all .18s;
 }
 .metric-tabs button.on {
-  background: linear-gradient(135deg, #d4a017, #b8922a);
-  border-color: #d4a017; color: #0a0a0a; font-weight: 700;
+  background: linear-gradient(135deg, #d4b56a, #b8922a);
+  border-color: #d4b56a; color: #0a0a0a; font-weight: 700;
 }
 
 /* ===== 結果リスト ===== */
@@ -268,14 +271,14 @@ body {
   margin-bottom: 12px; padding: 0 4px;
 }
 .res-hd .t {
-  font-family: 'Oswald', sans-serif; font-size: 13px;
-  letter-spacing: 3px; color: #d4a017;
+  font-family: 'Cormorant Garamond', sans-serif; font-size: 13px;
+  letter-spacing: 3px; color: #d4b56a;
 }
 .res-hd .c { font-size: 12px; color: #a0946f; }
 
 .card {
   background: #11100d; border: 1px solid #252015;
-  border-left: 3px solid #d4a017;
+  border-left: 3px solid #d4b56a;
   border-radius: 10px; padding: 14px 16px; margin-bottom: 10px;
 }
 .card.closed { border-left-color: #4a4437; opacity: .6; }
@@ -287,11 +290,11 @@ body {
 .card .sc { text-align: right; flex-shrink: 0; display: flex; gap: 12px; align-items: baseline; }
 .card .sc-box { text-align: right; }
 .card .sc .v {
-  font-family: 'Oswald', sans-serif; font-size: 24px;
-  font-weight: 600; line-height: 1; color: #d4a017;
+  font-family: 'Cormorant Garamond', sans-serif; font-size: 24px;
+  font-weight: 600; line-height: 1; color: #d4b56a;
 }
 .card .sc .v.sub-v { font-size: 18px; color: #c8bfa8; }
-.card .sc .l { font-size: 9px; color: #8a7d5f; letter-spacing: 1px; font-family: 'Oswald', sans-serif; }
+.card .sc .l { font-size: 9px; color: #8a7d5f; letter-spacing: 1px; font-family: 'Cormorant Garamond', sans-serif; }
 
 .card .badges {
   display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
@@ -300,7 +303,7 @@ body {
   font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px;
   display: inline-flex; align-items: center; gap: 3px;
 }
-.bdg.rev { background: rgba(212,160,23,.16); border: 1px solid rgba(212,160,23,.5); color: #f5c54c; }
+.bdg.rev { background: rgba(212,160,23,.16); border: 1px solid rgba(212,160,23,.5); color: #e8d7a2; }
 .bdg.stay { background: rgba(56,189,248,.14); border: 1px solid rgba(56,189,248,.45); color: #7dd3fc; }
 .bdg.furu { background: rgba(244,63,94,.14); border: 1px solid rgba(244,63,94,.45); color: #fda4af; }
 
@@ -310,7 +313,7 @@ body {
 }
 .card .meta span { background: #181611; border: 1px solid #262118; padding: 3px 8px; border-radius: 4px; }
 .card .rank {
-  font-family: 'Oswald', sans-serif; font-size: 12px;
+  font-family: 'Cormorant Garamond', sans-serif; font-size: 12px;
   color: #8a7d5f; margin-right: 7px;
 }
 
@@ -322,7 +325,7 @@ body {
 }
 .act:hover { opacity: .88; }
 .act.rev-btn {
-  background: linear-gradient(135deg, #d4a017, #b8922a);
+  background: linear-gradient(135deg, #d4b56a, #b8922a);
   color: #0a0a0a;
 }
 .act.rakuten-btn {
@@ -343,68 +346,6 @@ body {
   color: #8a7d5f; font-size: 13px; line-height: 1.8;
 }
 
-/* ===== 共通ヘッダー・フッター ===== */
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px;}
-.site-header{
-  position:sticky;top:0;z-index:2000;
-  backdrop-filter:blur(14px);
-  background:rgba(15,13,10,.82);
-  border-bottom:1px solid #2a2316;
-  font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;
-}
-.site-header .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px;}
-.site-header .brand{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none;}
-.site-header .brand .mark{
-  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
-  background:linear-gradient(150deg,#edc65a,#9c7410);
-  color:#12100a;font-family:'Oswald',sans-serif;font-weight:700;font-size:19px;
-  box-shadow:0 0 22px -4px rgba(212,160,23,.6);
-}
-.site-header .brand b{font-family:'Shippori Mincho',serif;font-weight:800;font-size:18px;letter-spacing:.06em;color:#ece4d2;display:block;line-height:1.2;}
-.site-header .brand .tag{font-family:'Oswald',sans-serif;font-size:9.5px;letter-spacing:.32em;color:#d4a017;text-transform:uppercase;display:block;margin-top:2px;line-height:1.1;}
-.site-header .nav-links{display:flex;gap:4px;align-items:center;}
-.site-header .nav-links a{
-  font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;font-weight:500;font-size:14px;color:#b8ae97;
-  padding:9px 13px;border-radius:9px;transition:.2s;text-decoration:none;
-}
-.site-header .nav-links a:hover,.site-header .nav-links a.is-active{
-  color:#d4a017;background:rgba(212,160,23,.08);
-}
-.site-header .nav-toggle{
-  display:none;background:none;border:1px solid #38301e;color:#d4a017;
-  width:42px;height:42px;border-radius:9px;cursor:pointer;
-  font-family:'Oswald',sans-serif;letter-spacing:.12em;font-size:11px;
-}
-#nav-check{display:none;}
-@media (max-width:860px){
-  .site-header .nav-toggle{display:grid;place-items:center;}
-  .site-header .nav-links{
-    display:none;position:absolute;left:0;right:0;top:64px;
-    flex-direction:column;background:rgba(15,13,10,.96);
-    border-bottom:1px solid #38301e;padding:12px 18px 18px;gap:2px;
-  }
-  #nav-check:checked ~ .site-header .nav-links{display:flex;}
-}
-.site-footer{
-  border-top:1px solid #2a2316;
-  background:#16120c;
-  padding:48px 0 28px;
-  color:#b8ae97;
-  font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;
-  line-height:1.85;
-}
-.site-footer .footer-brand{text-align:center;margin-bottom:22px;}
-.site-footer .footer-brand .name{font-family:'Shippori Mincho',serif;font-weight:800;font-size:18px;color:#ece4d2;letter-spacing:.08em;}
-.site-footer .footer-brand .sub{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.28em;color:#d4a017;margin-top:4px;text-transform:uppercase;}
-.site-footer .footer-links{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;
-  margin:0 auto 28px;padding:0;list-style:none;max-width:760px;
-}
-.site-footer .footer-links a{color:#b8ae97;font-size:13px;text-decoration:none;}
-.site-footer .footer-links a:hover{color:#d4a017;}
-.site-footer .footer-note{text-align:center;font-size:12px;line-height:1.7;color:#b8ae97;letter-spacing:.04em;margin:0 auto 10px;max-width:760px;}
-.site-footer .footer-copy{text-align:center;font-size:11px;color:#877d66;letter-spacing:.08em;}
-.site-footer .gold-rule{width:48px;height:2px;background:#d4a017;margin:0 auto 18px;}
 </style>
 </head>
 <body>

@@ -56,7 +56,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/sauna-cospa/css/site.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GTF2GM6DNJ"></script>
   <script>
@@ -96,14 +96,19 @@
     <h1>HOW</h1>
   </header>
   <div class="entry-body">
+<figure class="atmosphere">
+<img src="/sauna-cospa/assets/images/atmosphere/water.jpg" alt="" width="1400" height="900" loading="lazy" decoding="async">
+<figcaption>装飾用のイメージです。実在の施設の写真ではありません。</figcaption>
+</figure>
+
 
 <style>
 .gomi-root{
---gomi-black:#0a0a0a;
---gomi-gold:#d4a017;
---gomi-cream:#e8e2d4;
+--gomi-black:#090807;
+--gomi-gold:#d4b56a;
+--gomi-cream:#e6dece;
 --gomi-mincho:"Shippori Mincho",serif;
---gomi-oswald:"Oswald",sans-serif;
+--gomi-oswald:"Cormorant Garamond","Times New Roman",serif;
 background:var(--gomi-black);
 color:var(--gomi-cream);
 font-family:var(--gomi-mincho);
@@ -116,7 +121,7 @@ border-radius:8px;
 .gomi-section{position:relative;padding:clamp(56px,9vw,100px) 24px;text-align:center;}
 .gomi-inner{max-width:880px;margin:0 auto;}
 .gomi-label{font-family:var(--gomi-oswald);font-weight:600;letter-spacing:.38em;font-size:clamp(11px,2.4vw,14px);color:var(--gomi-gold);text-transform:uppercase;margin:0 0 20px;}
-.gomi-h{font-family:var(--gomi-mincho);font-weight:800;color:#fff;line-height:1.5;margin:0;letter-spacing:.04em;}
+.gomi-h{font-family:var(--gomi-mincho);font-weight:800;color:#f3eee3;line-height:1.45;margin:0;letter-spacing:.06em;}
 .gomi-gold-rule{width:64px;height:2px;background:var(--gomi-gold);margin:0 auto 32px;}
 .gomi-btn{display:inline-block;font-family:var(--gomi-oswald);letter-spacing:.18em;font-size:clamp(13px,3vw,16px);text-decoration:none;color:var(--gomi-black) !important;background:var(--gomi-gold);padding:16px 38px;border-radius:2px;transition:all .35s ease;box-shadow:0 8px 30px rgba(212,160,23,.25);}
 .gomi-btn:hover{transform:translateY(-3px);background:#e4b42a;box-shadow:0 14px 40px rgba(212,160,23,.4);}
@@ -124,17 +129,17 @@ border-radius:8px;
 .gomi-btn--ghost:hover{background:rgba(212,160,23,.12);color:#fff !important;}
 .gomi-measure{background:var(--gomi-black);}
 .gomi-measure .gomi-h{font-size:clamp(24px,5.5vw,42px);margin-bottom:26px;}
-.gomi-measure > .gomi-inner > p{font-size:clamp(14px,3.6vw,17px);color:var(--gomi-cream);opacity:.9;margin:0 auto 20px;max-width:680px;}
+.gomi-measure > .gomi-inner > p{font-size:17px;color:var(--gomi-cream);opacity:1;margin:0 auto 1.15em;max-width:40em;line-height:1.85;text-align:left;}
 .gomi-measure .gomi-accent{color:var(--gomi-gold);}
-.gomi-measure-block{max-width:680px;margin:36px auto 0;padding:30px 28px;border:1px solid rgba(212,160,23,.25);border-radius:6px;text-align:left;background:rgba(212,160,23,.03);}
-.gomi-measure-block p{margin:0;max-width:none;text-align:left;opacity:.9;font-size:clamp(13px,3.2vw,16px);}
+.gomi-measure-block{max-width:40em;margin:36px auto 0;padding:28px 26px;border:1px solid rgba(212,181,106,.32);border-radius:0;text-align:left;background:rgba(212,181,106,.05);}
+.gomi-measure-block p{margin:0;max-width:none;text-align:left;opacity:1;font-size:17px;line-height:1.85;color:var(--gomi-cream);}
 .gomi-measure-sub{font-family:var(--gomi-oswald);font-weight:600;letter-spacing:.06em;font-size:clamp(13px,2.8vw,16px);color:var(--gomi-gold);margin:0 0 14px;}
-.gomi-measure-h3{font-family:var(--gomi-mincho);font-weight:700;color:#fff;font-size:clamp(18px,4vw,26px);margin:48px 0 18px;}
-.gomi-criteria-list{list-style:none;margin:0 auto 8px;padding:0;max-width:680px;text-align:left;display:grid;gap:16px;}
-.gomi-criteria-list li{font-size:clamp(13px,3.2vw,15px);color:var(--gomi-cream);opacity:.85;line-height:1.75;}
+.gomi-measure-h3{font-family:var(--gomi-mincho);font-weight:700;color:#f3eee3;font-size:clamp(20px,4vw,26px);margin:48px 0 18px;}
+.gomi-criteria-list{list-style:none;margin:0 auto 8px;padding:0;max-width:40em;text-align:left;display:grid;gap:14px;}
+.gomi-criteria-list li{font-size:16.5px;color:var(--gomi-cream);opacity:1;line-height:1.8;}
 .gomi-criteria-list li b{color:var(--gomi-gold);font-family:var(--gomi-oswald);font-weight:600;letter-spacing:.02em;margin-right:8px;}
-.gomi-measure-note{font-size:clamp(12px,3vw,14px) !important;opacity:.65 !important;margin-top:28px !important;}
-.gomi-measure-final{font-weight:700;color:#fff !important;opacity:1 !important;margin-top:40px !important;}
+.gomi-measure-note{font-size:15px !important;opacity:.9 !important;margin-top:28px !important;color:var(--gomi-cream) !important;}
+.gomi-measure-final{font-weight:700;color:#f3eee3 !important;opacity:1 !important;margin-top:40px !important;}
 .gomi-ranking{background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,.6)),radial-gradient(100% 120% at 50% 50%,rgba(212,160,23,.16),transparent 55%),var(--gomi-black);border-top:1px solid rgba(212,160,23,.18);}
 .gomi-ranking .gomi-h{font-size:clamp(26px,6.4vw,48px);margin-bottom:30px;}
 .gomi-ranking .gomi-label{font-size:clamp(13px,3vw,18px);letter-spacing:.45em;}
