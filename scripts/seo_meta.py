@@ -576,7 +576,7 @@ def hero_html(data):
     <div class="cta-row">
       <button class="btn gold" onclick="go('learn')">学びを始める <span class="ar">→</span></button>
       <button class="btn ghost" onclick="go('quiz')">腕試しに挑戦</button>
-      <a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSecstBtc6D7TJbwVgMfckm-nqPG86oogW3xNu6T56cMK5IqOw/viewform" target="_blank" rel="noopener">🎓 入学登録（無料）</a>
+      <a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSecstBtc6D7TJbwVgMfckm-nqPG86oogW3xNu6T56cMK5IqOw/viewform" target="_blank" rel="noopener">入学登録（無料）</a>
     </div>
     <div class="journey">
       <div class="jtitle">◆ ととのいの温度ジャーニー</div>

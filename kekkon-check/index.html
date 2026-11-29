@@ -120,7 +120,7 @@
   var leftovers=keysFound.length+(hasLock?1:0)+regs.length+cacheNames.length;
   var unknownDb=!dbListed;
   if(leftovers===0&&!unknownDb){
-    box.innerHTML='<p class="big ok">✓ 何も残っていません</p><p>取り出すものも、消すものもありません。このページは閉じて大丈夫です。</p>';
+    box.innerHTML='<p class="big ok">何も残っていません</p><p>取り出すものも、消すものもありません。このページは閉じて大丈夫です。</p>';
     return;
   }
 
@@ -129,7 +129,7 @@
   if(hasLock)items.push('合言葉の鍵');
   if(regs.length||cacheNames.length)items.push('アプリの一時保存');
   if(unknownDb&&!hasLock)items.push('合言葉の鍵（この端末では有無を確認できないため、念のため消します）');
-  box.innerHTML='<p class="big ok">✓ 手帳の記録は残っていません</p>'+
+  box.innerHTML='<p class="big ok">手帳の記録は残っていません</p>'+
     '<p>取り出すものはありません。ただ、この住所側に次のものが残っています。</p><ul>'+
     items.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
     '<p class="note" style="margin-top:12px">本来の住所（kenji0618y.github.io）側には別にちゃんとあるので、ここの分を消しても結婚ロードマップには影響しません。</p>'+
@@ -140,7 +140,7 @@
     try{indexedDB.deleteDatabase('site-lock');}catch(e){}
     for(var i=0;i<regs.length;i++){try{await regs[i].unregister();}catch(e){}}
     for(var j=0;j<cacheNames.length;j++){try{await caches.delete(cacheNames[j]);}catch(e){}}
-    box.innerHTML='<p class="big ok">✓ 消しました</p><p>この端末の sauna-cospa.com 側はきれいになりました。このページは閉じて大丈夫です。</p>';
+    box.innerHTML='<p class="big ok">消しました</p><p>この端末の sauna-cospa.com 側はきれいになりました。このページは閉じて大丈夫です。</p>';
   });
 })();
 </script>

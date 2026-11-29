@@ -104,7 +104,7 @@
 </figure>
 
 <h2 style="color:#d4a017;font-size:1.3em;">全国サウナコスパランキングとは</h2>
-<p>GOMIRACHELINが実際に訪問した全国のサウナ施設を、①サウナ室②水風呂③休憩④動線⑤ロウリュ⑥スパ内施設⑦スパ外施設⑧清潔さ⑨独自性⑩ホスピタリティの10項目で採点し、料金と照らして算出した「コスパスコア」で格付けした正直ランキングです。</p>
+<p>GOMIRACHELINが実際に訪問した全国のサウナ施設を、01 サウナ室02 水風呂03 休憩04 動線05 ロウリュ06 スパ内施設07 スパ外施設08 清潔さ09 独自性10 ホスピタリティの10項目で採点し、料金と照らして算出した「コスパスコア」で格付けした正直ランキングです。</p>
 <p>広告や忖度に左右されず、「払ったお金に、その体験は見合っていたか」という一点だけで評価しています。高ければ良いわけではなく、安くても整えるサウナは正当に上位へ。各施設名をタップすると、10項目の採点内訳つきの詳細な正直レビューをご覧いただけます。</p>
 </div>
 <section class="ranking-static" id="ranking" aria-label="全国コスパ最強サウナランキング">
@@ -125,15 +125,15 @@
     <input type="search" id="ranking-search" class="filter-input" placeholder="施設名・エリア名で検索..." aria-label="施設名・エリア名で検索">
     <label class="filter-toggle">
       <input type="checkbox" id="ranking-only-review">
-      <span>📖 記事あり</span>
+      <span>記事あり</span>
     </label>
     <label class="filter-toggle">
       <input type="checkbox" id="ranking-only-stay">
-      <span>🏨 泊まれる（楽天）</span>
+      <span>泊まれる（楽天）</span>
     </label>
     <label class="filter-toggle">
       <input type="checkbox" id="ranking-only-furusato">
-      <span>🎁 ふるさと納税</span>
+      <span>ふるさと納税</span>
     </label>
     <button type="button" id="ranking-reset" class="filter-reset" style="display:none;">解除</button>
   </div>
@@ -259,10 +259,10 @@
         : '<span class="plain-name">'+esc(x.name)+'</span>';
       var chips = "";
       if(x.stay){
-        chips += '<a class="chip" href="'+esc(rakutenTravelUrl(x))+'" target="_blank" rel="nofollow sponsored noopener" style="border-color:#38bdf8;color:#7dd3fc;">🏨 楽天宿泊</a>';
+        chips += '<a class="chip" href="'+esc(rakutenTravelUrl(x))+'" target="_blank" rel="nofollow sponsored noopener" style="border-color:#38bdf8;color:#7dd3fc;">楽天宿泊</a>';
       }
       if(x.furusato){
-        chips += '<a class="chip" href="'+esc(furusatoUrl(x))+'" target="_blank" rel="nofollow sponsored noopener" style="border-color:#fb7185;color:#fda4af;">🎁 ふるさと納税</a>';
+        chips += '<a class="chip" href="'+esc(furusatoUrl(x))+'" target="_blank" rel="nofollow sponsored noopener" style="border-color:#fb7185;color:#fda4af;">ふるさと納税</a>';
       }
       if(x.pref || x.name){
         var q = encodeURIComponent(String(x.name||"") + (x.pref ? " "+x.pref : ""));
@@ -270,7 +270,7 @@
       }
       if(x.official) chips += '<a class="chip" href="'+esc(x.official)+'" target="_blank" rel="noopener">公式</a>';
       html += '<div class="rank-row'+(isFirst?" rank-first":"")+(hasArticle?" has-link":"")+'">'
-        + '<div class="pos num">'+(i+1)+(isFirst?'<span class="pos-crown">★</span>':'')+'</div>'
+        + '<div class="pos num">'+(i+1)+(isFirst?'<span class="pos-crown"></span>':'')+'</div>'
         + '<div class="info">'
           + '<div class="nm">'+nameHtml+tag+'</div>'
           + '<div class="pl">'+buildPlace(x)

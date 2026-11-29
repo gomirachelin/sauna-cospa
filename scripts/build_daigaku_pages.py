@@ -400,9 +400,8 @@ def render_sources(sources):
         rel = "noopener sponsored" if "amazon.co.jp" in url or "tag=gomirachelin-22" in url else "noopener"
         target = ' target="_blank"' if external else ""
         rel_attr = f' rel="{rel}"' if external else ""
-        icon = (source.get("icon") or "") + " " if source.get("icon") else ""
         parts.append(
-            f'<li><a href="{attr(url)}"{target}{rel_attr}>{icon}{text_esc(source.get("label") or url)}</a></li>'
+            f'<li><a href="{attr(url)}"{target}{rel_attr}>{text_esc(source.get("label") or url)}</a></li>'
         )
     parts.append("</ul></section>")
     return "\n".join(parts)
