@@ -454,7 +454,7 @@ body.embed-page{height:100%;overflow:hidden}
   font-family:var(--latin);font-weight:700;font-size:20px;color:var(--rk-muted);
   min-width:32px;text-align:center;padding-top:2px;
 }
-.ranking-static .rank-row .pos-crown{display:block;font-size:9px;text-align:center;margin-top:2px;}
+.ranking-static .rank-row .pos-crown{display:none;}
 .ranking-static .rank-list[data-metric="total"] .rank-row:nth-child(-n+3) .pos{color:var(--rk-gold);}
 .ranking-static .rank-list[data-metric="cospa"] .rank-row:nth-child(-n+3) .pos{color:var(--rk-cold-bright);}
 .ranking-static .rank-row .info{flex:1;min-width:0;}

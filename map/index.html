@@ -394,11 +394,11 @@ body {
   <div class="panel-sec">
     <div class="panel-lbl">3. FEATURE &amp; KEYWORD<span>宿泊・ふるさと納税・設備で絞り込む</span></div>
     <div class="feature-bar">
-      <button type="button" class="feat-chip stay" id="fltStay" onclick="toggleFilter('stay')">🏨 泊まれるサウナ（楽天トラベル）</button>
-      <button type="button" class="feat-chip furusato" id="fltFurusato" onclick="toggleFilter('furusato')">🎁 ふるさと納税対象</button>
-      <button type="button" class="feat-chip" id="fltReview" onclick="toggleFilter('review')">📖 正直レビュー記事あり</button>
-      <button type="button" class="feat-chip" id="fltGaiki" onclick="toggleFilter('gaiki')">🍃 外気浴あり</button>
-      <button type="button" class="feat-chip" id="fltRouryu" onclick="toggleFilter('rouryu')">🔥 ロウリュあり</button>
+      <button type="button" class="feat-chip stay" id="fltStay" onclick="toggleFilter('stay')">泊まれるサウナ（楽天トラベル）</button>
+      <button type="button" class="feat-chip furusato" id="fltFurusato" onclick="toggleFilter('furusato')">ふるさと納税対象</button>
+      <button type="button" class="feat-chip" id="fltReview" onclick="toggleFilter('review')">正直レビュー記事あり</button>
+      <button type="button" class="feat-chip" id="fltGaiki" onclick="toggleFilter('gaiki')">外気浴あり</button>
+      <button type="button" class="feat-chip" id="fltRouryu" onclick="toggleFilter('rouryu')">ロウリュあり</button>
     </div>
     <div class="search-row">
       <input type="search" id="searchInput" class="search-box" placeholder="施設名・市区町村・ホテル名で検索..." oninput="onSearch(this.value)">
@@ -630,9 +630,9 @@ function render() {
     var revHref = fc.slug ? (BASE + encodeURI(fc.slug) + '/') : '';
 
     var badges = [];
-    if (revHref) badges.push('<span class="bdg rev">📖 レビュー記事あり</span>');
-    if (fc.canStay) badges.push('<span class="bdg stay">🏨 宿泊可</span>');
-    if (fc.furusato) badges.push('<span class="bdg furu">🎁 ふるさと納税</span>');
+    if (revHref) badges.push('<span class="bdg rev">レビュー記事あり</span>');
+    if (fc.canStay) badges.push('<span class="bdg stay">宿泊可</span>');
+    if (fc.furusato) badges.push('<span class="bdg furu">ふるさと納税</span>');
 
     var meta = [];
     if (fc.price) meta.push('平日 ¥' + fc.price.toLocaleString());
@@ -659,10 +659,10 @@ function render() {
       '</div>' +
       (meta.length ? '<div class="meta">' + meta.map(function(m){ return '<span>' + esc(m) + '</span>'; }).join('') + '</div>' : '') +
       '<div class="acts">' +
-        (revHref ? '<a class="act rev-btn" href="' + esc(revHref) + '">📖 正直レビューを読む</a>' : '') +
-        (fc.canStay ? '<a class="act rakuten-btn" href="' + esc(rakutenTravelUrl(fc)) + '" target="_blank" rel="nofollow sponsored noopener">🏨 楽天トラベルで宿を見る</a>' : '') +
-        (fc.furusato ? '<a class="act furusato-btn" href="' + esc(furusatoUrl(fc)) + '" target="_blank" rel="nofollow sponsored noopener">🎁 ふるさと納税を見る</a>' : '') +
-        '<a class="act map" href="' + mapUrl(fc) + '" target="_blank" rel="noopener">📍 Google Map</a>' +
+        (revHref ? '<a class="act rev-btn" href="' + esc(revHref) + '">正直レビューを読む</a>' : '') +
+        (fc.canStay ? '<a class="act rakuten-btn" href="' + esc(rakutenTravelUrl(fc)) + '" target="_blank" rel="nofollow sponsored noopener">楽天トラベルで宿を見る</a>' : '') +
+        (fc.furusato ? '<a class="act furusato-btn" href="' + esc(furusatoUrl(fc)) + '" target="_blank" rel="nofollow sponsored noopener">ふるさと納税を見る</a>' : '') +
+        '<a class="act map" href="' + mapUrl(fc) + '" target="_blank" rel="noopener">Google Map</a>' +
         (fc.url ? '<a class="act off" href="' + esc(fc.url) + '" target="_blank" rel="noopener nofollow">公式サイト</a>' : '') +
       '</div>' +
     '</div>';

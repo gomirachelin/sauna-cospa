@@ -18,16 +18,16 @@ RANKING_PATH = ROOT / "ランキング" / "index.html"
 AXES_PATH = ROOT / "10項目別ランキング" / "index.html"
 
 AXES = [
-    {"key": "a1", "id": "s1", "en": "SAUNA", "jp": "①サウナ", "description": "温度・湿度・広さ・熱の質。"},
-    {"key": "a2", "id": "s2", "en": "COLD BATH", "jp": "②水風呂", "description": "水温・深さ・広さ。冷たさの質。"},
-    {"key": "a3", "id": "s3", "en": "REST", "jp": "③休憩", "description": "外気浴・内気浴の快適さ。"},
-    {"key": "a4", "id": "s4", "en": "FLOW", "jp": "④動線", "description": "サウナ→水→休憩の流れ。"},
-    {"key": "a5", "id": "s5", "en": "LOYLY", "jp": "⑤ロウリュ", "description": "ロウリュ・アウフグースの提供内容と質。"},
-    {"key": "a6", "id": "s6", "en": "BATH", "jp": "⑥スパ内施設", "description": "浴室内の湯・設備の充実。"},
-    {"key": "a7", "id": "s7", "en": "LOUNGE", "jp": "⑦スパ外施設", "description": "浴室外の館内休憩・食事施設の充実。"},
-    {"key": "a8", "id": "s8", "en": "CLEANLINESS", "jp": "⑧清潔さ", "description": "築年数と切り離した清掃・衛生。"},
-    {"key": "a9", "id": "s9", "en": "UNIQUENESS", "jp": "⑨独自性", "description": "他にない体験と個性。"},
-    {"key": "a10", "id": "s10", "en": "HOSPITALITY", "jp": "⑩ホスピタリティ", "description": "接客と、また来たくなる温かさ。"},
+    {"key": "a1", "id": "s1", "en": "SAUNA", "jp": "01 サウナ", "description": "温度・湿度・広さ・熱の質。"},
+    {"key": "a2", "id": "s2", "en": "COLD BATH", "jp": "02 水風呂", "description": "水温・深さ・広さ。冷たさの質。"},
+    {"key": "a3", "id": "s3", "en": "REST", "jp": "03 休憩", "description": "外気浴・内気浴の快適さ。"},
+    {"key": "a4", "id": "s4", "en": "FLOW", "jp": "04 動線", "description": "サウナ→水→休憩の流れ。"},
+    {"key": "a5", "id": "s5", "en": "LOYLY", "jp": "05 ロウリュ", "description": "ロウリュ・アウフグースの提供内容と質。"},
+    {"key": "a6", "id": "s6", "en": "BATH", "jp": "06 スパ内施設", "description": "浴室内の湯・設備の充実。"},
+    {"key": "a7", "id": "s7", "en": "LOUNGE", "jp": "07 スパ外施設", "description": "浴室外の館内休憩・食事施設の充実。"},
+    {"key": "a8", "id": "s8", "en": "CLEANLINESS", "jp": "08 清潔さ", "description": "築年数と切り離した清掃・衛生。"},
+    {"key": "a9", "id": "s9", "en": "UNIQUENESS", "jp": "09 独自性", "description": "他にない体験と個性。"},
+    {"key": "a10", "id": "s10", "en": "HOSPITALITY", "jp": "10 ホスピタリティ", "description": "接客と、また来たくなる温かさ。"},
 ]
 
 
@@ -96,7 +96,7 @@ def render_row(item: dict, score: float, position: int) -> str:
     first = " rank-first" if position == 1 else ""
     href = facility_href(item)
     linked = " has-link" if href else ""
-    crown = '<span class="pos-crown">★</span>' if position == 1 else ""
+    crown = '<span class="pos-crown"></span>' if position == 1 else ""
     name = html.escape(str(item["name"]))
     place = html.escape(str(item.get("pref") or ""))
     if href:
