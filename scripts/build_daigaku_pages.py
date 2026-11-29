@@ -33,7 +33,6 @@ LASTMOD = "2026-11-29"
 GA_ID = "G-GTF2GM6DNJ"
 
 FURUSATO = PREFIX + "/サウナのふるさと納税｜実質2000円でととのう、コ/"
-HAT = PREFIX + "/サウナハット-サウナマット/"
 REVIEWS = PREFIX + "/reviews/"
 BOOK = "https://www.amazon.co.jp/dp/447811031X?tag=gomirachelin-22"
 WHISK = "https://www.amazon.co.jp/s?k=はじめてのウィスキング&tag=gomirachelin-22"
@@ -104,7 +103,6 @@ FOOTER = """<footer class="site-footer">
           <li><a href="/sauna-cospa/world/">WORLD</a></li>
           <li><a href="/sauna-cospa/sauna-university/">UNIVERSITY</a></li>
           <li><a href="/sauna-cospa/サウナのふるさと納税｜実質2000円でととのう、コ/">ふるさと納税</a></li>
-          <li><a href="/sauna-cospa/サウナハット-サウナマット/">ハット・マット</a></li>
           <li><a href="/sauna-cospa/お問い合わせ/">CONTACT</a></li>
           <li><a href="/sauna-cospa/運営者情報/">運営者情報</a></li>
           <li><a href="/sauna-cospa/プライバシーポリシー/">プライバシーポリシー</a></li>
@@ -436,8 +434,6 @@ def related_links(chapter, text, source_urls):
 
     if "ふるさと納税" in text:
         add(FURUSATO, "サウナのふるさと納税ガイド")
-    if "サウナハット" in text or "サウナマット" in text:
-        add(HAT, "サウナハット・サウナマットの比較")
     if chapter["id"] == "ch13":
         add(REVIEWS, "正直レビュー一覧")
     product = product_link(chapter, text, source_urls)
@@ -695,10 +691,8 @@ def build_mention_index(data, slugs, rows):
 def glossary_related(term):
     links = []
     blob = term["t"] + "\n" + term["d"]
-    if "サウナハット" in blob or "サウナマット" in blob:
-        links.append((HAT, "サウナハット・サウナマットの比較"))
-        if term["t"] in ("サウナハット", "サウナマット"):
-            links.append((HAT_AMZ, "サウナハットをAmazonで探す"))
+    if term["t"] in ("サウナハット", "サウナマット"):
+        links.append((HAT_AMZ, "サウナハットをAmazonで探す"))
     if "ふるさと納税" in blob:
         links.append((FURUSATO, "サウナのふるさと納税ガイド"))
     return links[:3]
