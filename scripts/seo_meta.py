@@ -191,6 +191,9 @@ def page_kind(rel, text):
         return "home"
     if rel == "sauna-daigaku.html":
         return "course"
+    # 個別レッスンは build_daigaku_pages.py が共有タグまで書く。ここではレビュー扱いにしない。
+    if rel.startswith("daigaku/"):
+        return "lesson"
     if rel == COLUMN_REL:
         return "article"
     if rel in (
@@ -434,6 +437,9 @@ def choose_description(rel, text, kind, title):
 
 def apply_document(text, rel, dates=None):
     """1ページ分の HTML 文字列に、共有用タグと検索用の title・説明を入れる。"""
+    # レッスンページの Article とパンくずは、作り直しスクリプト側が正本。
+    if rel.startswith("daigaku/"):
+        return text
     dates = dates if dates is not None else {}
     kind = page_kind(rel, text)
     # 転送ページの canonical は移動先のまま維持する（urls と揃っている）
@@ -518,12 +524,13 @@ function grab(startMarker, endMarker) {
 const pieces = [
   grab("const CONTENT = ", "}; // === end CONTENT ===") + "}",
   grab("const GLOSSARY = ", "const SENSEI_KB"),
-  grab("const ZEMI_LECTURES=", ";\\nfunction zemiLectureHTML"),
+  grab("const ZEMI_LECTURES=", "\\nconst ZEMI_NOTE_URL"),
 ].join("\\n");
 const tail = `
 const chapters = CONTENT.chapters.map(ch => ({
   id: ch.id, tier: ch.tier, title: ch.title, subtitle: ch.subtitle || "", desc: ch.desc || "",
   lessons: (ch.lessons || []).map(ls => ({
+    id: ls.id,
     title: ls.title,
     headings: (ls.blocks || []).filter(b => b.type === "h").map(b => b.text)
   }))
@@ -549,76 +556,11 @@ vm.runInThisContext(pieces + "\\n" + tail);
     return json.loads(out.decode("utf-8"))
 
 
-def strip_tags(s):
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()
-
-
-def esc(s):
-    return html.escape(strip_tags(s), quote=True)
-
-
-TIERS = [
-    ("t1", "下段（初級）", "サウナデビューの基本、サ飯、聖地めぐり。"),
-    ("t2", "中段（中級）", "ととのう科学、水風呂、ストーブ、設計、資格。"),
-    ("t3", "上段（上級）", "世界の入浴文化、神話と禊、瞑想、テント・バレル。"),
-    ("t4", "ストーブ前（マスター）", "熱の物理学、論文講読、経営学、小屋建築。"),
-]
-
-
 def curriculum_html(data):
-    parts = []
-    parts.append(
-        '<section class="static-curriculum" id="curriculum-text" aria-label="カリキュラムと用語のテキスト版">'
-        '<div class="wrap">'
-        '<div class="eyebrow">TEXT INDEX</div>'
-        '<h2 class="sec-title">カリキュラムと用語</h2>'
-        '<p class="lead">章の名前、レッスンの見出し、用語を文章でも置いています。'
-        'クイズ、修了証、質問は上のボタンからそのまま使えます。</p>'
-    )
-    by_tier = {}
-    for ch in data["chapters"]:
-        by_tier.setdefault(ch["tier"], []).append(ch)
-    for tid, label, blurb in TIERS:
-        chs = by_tier.get(tid) or []
-        if not chs:
-            continue
-        parts.append(f"<h2>{esc(label)}</h2><p>{esc(blurb)}</p>")
-        for ch in chs:
-            parts.append(f'<article id="text-{esc(ch["id"])}">')
-            parts.append(f"<h3>{esc(ch['title'])}</h3>")
-            sub = " ".join(x for x in (ch.get("subtitle"), ch.get("desc")) if x)
-            if sub:
-                parts.append(f"<p>{esc(sub)}</p>")
-            for ls in ch["lessons"]:
-                parts.append(f"<h4>{esc(ls['title'])}</h4>")
-                heads = [h for h in ls.get("headings") or [] if strip_tags(h)]
-                if heads:
-                    parts.append("<ul>")
-                    for h in heads:
-                        parts.append(f"<li>{esc(h)}</li>")
-                    parts.append("</ul>")
-            parts.append("</article>")
-    if data.get("zemi"):
-        parts.append("<h2>経営講座（ゼミ）</h2>")
-        parts.append("<p>概要と40講のタイトルはどなたでも読めます。講義の本文は、経営ゼミ全体パック（税込3,000円）で読めます。</p>")
-        parts.append('<p><a href="#zemi" onclick="go(\'zemi\');return false;">経営ゼミの概要と購入へ</a></p>')
-        for mod in data["zemi"]:
-            parts.append(f"<h3>{esc(mod['title'])}</h3>")
-            if mod.get("subtitle"):
-                parts.append(f"<p>{esc(mod['subtitle'])}</p>")
-            if mod.get("intro"):
-                parts.append(f"<p>{esc(mod['intro'])}</p>")
-            if mod.get("lessons"):
-                parts.append("<ul>")
-                for title in mod["lessons"]:
-                    parts.append(f"<li>{esc(title)}</li>")
-                parts.append("</ul>")
-    parts.append("<h2>サウナ用語辞典</h2>")
-    parts.append("<dl>")
-    for g in data["glossary"]:
-        parts.append(f"<dt>{esc(g['t'])}<span>{esc(g['r'])}</span></dt><dd>{esc(g['d'])}</dd>")
-    parts.append("</dl></div></section>")
-    return "".join(parts)
+    """目次の静的HTML。リンクの付け方の正文は build_daigaku_pages.py。"""
+    from build_daigaku_pages import curriculum_html as render
+
+    return render(data)
 
 
 def hero_html(data):
@@ -662,6 +604,8 @@ CURRICULUM_CSS = """
 .static-curriculum dt{font-weight:700;margin-top:14px}
 .static-curriculum dt span{color:var(--muted);font-weight:500;margin-left:8px;font-size:13px}
 .static-curriculum dd{color:var(--cream-dim);margin:2px 0 0}
+.static-curriculum a{text-decoration:underline;text-underline-offset:3px}
+.static-curriculum a:hover{color:var(--gold-bright)}
 """
 
 
