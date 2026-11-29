@@ -36,7 +36,7 @@ TITLES = {
     "world/index.html": "海外サウナガイド（WORLD）｜GOMIRACHELIN",
     "sauna-university/index.html": "サウナ大学｜入り方からととのうの科学まで — GOMIRACHELIN",
     "sauna-daigaku.html": "サウナ大学｜4段階で学ぶ無料のサウナ教科書 — GOMIRACHELIN",
-    "サウナハット-サウナマット/index.html": "サウナハット・サウナマットおすすめ比較｜GOMIRACHELIN",
+    "サウナハット-サウナマット/index.html": "ページを移動しました｜GOMIRACHELIN",
     "お問い合わせ/index.html": "お問い合わせ｜GOMIRACHELIN",
     "運営者情報/index.html": "運営者情報｜GOMIRACHELIN",
     "プライバシーポリシー/index.html": "プライバシーポリシー｜GOMIRACHELIN",
@@ -56,7 +56,7 @@ DESCRIPTIONS = {
     "world/index.html": "GOMIRACHELINが現地で10項目採点した海外サウナ・スパのガイド。国ごとに正直な点数と特徴を掲載しています。",
     "sauna-university/index.html": "サウナの入り方、マナー、ととのう仕組み、水風呂、ロウリュ、歴史と文化、熱の物理学までを無料で学べるサウナ大学です。",
     "sauna-daigaku.html": "下段（初級）から中段・上段・ストーブ前（マスター）まで4段階。資格、熱の物理学、水風呂、ととのうの科学、世界のサウナ文化、サ飯、聖地巡礼、経営まで学べる無料教材です。",
-    "サウナハット-サウナマット/index.html": "サウナハットとサウナマットを、自分で比べてそのまま買える比較ページです。個別の愛用品は準備中でも、Amazonと楽天の検索から今すぐ選べます。",
+    "サウナハット-サウナマット/index.html": "このアドレスは移動しました。トップページへ移動します。",
     "お問い合わせ/index.html": "ご意見・ご感想、記事への指摘、掲載のご相談、取材のご依頼は、GOMIRACHELINのお問い合わせフォームから送れます。",
     "プライバシーポリシー/index.html": "個人情報の利用目的、広告、アクセス解析（Googleアナリティクス）の取り扱いを定めたGOMIRACHELINのプライバシーポリシーです。",
     "免責事項/index.html": "料金・営業時間・設備などの掲載情報は訪問または執筆時点のものです。最新情報は各施設にご確認ください。",
@@ -74,6 +74,7 @@ SITEMAP_SKIP = {
     "オアシスサウナ-アスティル-2/index.html",
     "上野ステーションホステル-オリエンタル2-2/index.html",
     "category/review/index.html",
+    "サウナハット-サウナマット/index.html",
 }
 # 解析タグを足さないページ（転送・確認用・元から解析なし）
 GA_SKIP = SITEMAP_SKIP
