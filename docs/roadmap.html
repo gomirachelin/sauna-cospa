@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GOMIRACHELIN 全体ロードマップ</title>
+  <style>
+    :root {
+      --ink: #17150f;
+      --muted: #6d6757;
+      --paper: #f7f4eb;
+      --card: #fffdf7;
+      --line: #d8d1bd;
+      --gold: #a87812;
+      --gold-light: #f2e3b8;
+      --green: #2f6d4f;
+      --green-light: #deeee5;
+      --blue: #315f87;
+      --blue-light: #e2edf6;
+      --red: #9f4237;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    button { font: inherit; }
+    .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 56px; }
+    .topbar { border-top: 5px solid var(--gold); background: var(--ink); color: #fff; }
+    .topbar .wrap { padding: 22px 0; }
+    .eyebrow { margin: 0 0 5px; color: #dfca91; font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+    h1 { margin: 0; font-size: clamp(25px, 4vw, 40px); line-height: 1.2; }
+    .subtitle { margin: 8px 0 0; color: #d9d5ca; }
+    .status-grid { display: grid; grid-template-columns: 1.35fr repeat(3, minmax(120px, .55fr)); gap: 12px; margin: 20px 0; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    .now { padding: 18px 20px; border-left: 6px solid var(--gold); }
+    .now-label { color: var(--gold); font-size: 13px; font-weight: 800; }
+    .now strong { display: block; margin-top: 3px; font-size: 20px; }
+    .stat { display: grid; place-content: center; min-height: 94px; padding: 12px; text-align: center; }
+    .stat b { font-size: 25px; }
+    .stat span { color: var(--muted); font-size: 12px; }
+    .next { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin-bottom: 24px; padding: 16px 18px; background: var(--gold-light); border: 1px solid #d8bf7c; border-radius: 14px; }
+    .next-badge { padding: 7px 10px; color: white; background: var(--gold); border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .next p { margin: 0; }
+    .blocker { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin-bottom: 24px; padding: 16px 18px; color: var(--red); background: #fff5f2; border: 2px solid #d89489; border-radius: 14px; }
+    .blocker-badge { padding: 7px 10px; color: white; background: var(--red); border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .blocker p { margin: 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin: 30px 0 12px; }
+    h2 { margin: 0; font-size: 22px; }
+    .hint { margin: 0; color: var(--muted); font-size: 13px; }
+    .timeline { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .phase {
+      min-height: 122px;
+      padding: 14px 12px;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .phase:hover, .phase:focus-visible { border-color: var(--gold); outline: 3px solid var(--gold-light); }
+    .phase.done { background: var(--green-light); border-color: #aacdb9; }
+    .phase.current { background: var(--gold-light); border: 2px solid var(--gold); }
+    .phase-no { display: block; color: var(--muted); font-size: 12px; font-weight: 800; }
+    .phase-name { display: block; margin: 7px 0; font-weight: 800; }
+    .phase-time { color: var(--muted); font-size: 12px; }
+    .phase-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 12px; padding: 20px; }
+    .phase-detail h3 { margin: 0 0 6px; font-size: 20px; }
+    .phase-detail p { margin: 0; color: var(--muted); }
+    .phase-detail ul { margin: 0; padding-left: 20px; }
+    .month-road { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    .month { padding: 13px; border-top: 5px solid var(--line); background: var(--card); border-radius: 8px; }
+    .month.active { border-top-color: var(--gold); }
+    .month b { display: block; margin-bottom: 5px; font-size: 13px; }
+    .month span { color: var(--muted); font-size: 12px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter { padding: 7px 13px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+    .filter[aria-pressed="true"] { color: #fff; background: var(--ink); border-color: var(--ink); }
+    .lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .lane { padding: 18px; }
+    .lane h3 { margin: 0 0 5px; font-size: 17px; }
+    .lane-sub { margin: 0 0 13px; color: var(--muted); font-size: 12px; }
+    .task { display: flex; gap: 9px; padding: 10px 0; border-top: 1px solid var(--line); }
+    .task:first-of-type { border-top: 0; }
+    .dot { flex: 0 0 10px; width: 10px; height: 10px; margin-top: 7px; border-radius: 50%; background: var(--gold); }
+    .later .dot { background: var(--blue); }
+    .ongoing .dot { background: var(--green); }
+    .task p { margin: 0; font-size: 14px; }
+    .done-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .done-item { padding: 13px; background: var(--green-light); border: 1px solid #aacdb9; border-radius: 10px; font-size: 13px; }
+    .gate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+    .gate div { padding: 14px; color: var(--red); background: #fff5f2; border: 1px solid #e4b9b2; border-radius: 10px; font-size: 13px; }
+    footer { margin-top: 28px; padding-top: 14px; color: var(--muted); border-top: 1px solid var(--line); font-size: 12px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 900px) {
+      .status-grid { grid-template-columns: 1fr 1fr 1fr; }
+      .now { grid-column: 1 / -1; }
+      .timeline { grid-template-columns: repeat(2, 1fr); }
+      .phase-detail, .lanes { grid-template-columns: 1fr; }
+      .month-road { grid-template-columns: repeat(3, 1fr); }
+      .done-list { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 20px, 1180px); }
+      .status-grid { grid-template-columns: 1fr; }
+      .now { grid-column: auto; }
+      .timeline, .month-road, .done-list, .gate { grid-template-columns: 1fr; }
+      .next { grid-template-columns: 1fr; }
+    }
+  </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GTF2GM6DNJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GTF2GM6DNJ');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2843806161564391" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <p class="eyebrow">GOMIRACHELIN PROJECT BOARD</p>
+      <h1>これからやること</h1>
+      <p class="subtitle">移行とサイト改善を、一つの画面で確認するロードマップ</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="status-grid" aria-label="現在の状況">
+      <div class="card now"><span class="now-label">現在地</span><strong>移行完了・通常運用とサイト改善</strong><span>組織 gomirachelin への移設・無料アドレス化・ConoHa自動更新OFF・30日監視まで完了</span></div>
+      <div class="card stat"><b>7 / 7</b><span>移行フェーズ完了</span></div>
+      <div class="card stat"><b>¥0 / 月</b><span>GitHub無料アドレスで運用中</span></div>
+      <div class="card stat"><b>109 / 174</b><span>地図の座標ピン登録済み</span></div>
+    </section>
+
+    <aside class="next"><span class="next-badge">次の1手</span><p><strong>経営ゼミのnote記事を公開したら、<code>sauna-daigaku.html</code> の <code>ZEMI_NOTE_URL</code> にそのURLを1つ貼ります。</strong> 講義本文の控えは変更直前のコミットにあります。公開リポジトリへ本文ファイルは戻しません。ハット・マット比較ページは外しました。古いアドレスはトップへ移します。</p></aside>
+    <aside class="next"><span class="next-badge">レビュー本文</span><p><strong>施設レビューの文章は有料です（2026-11-29）。</strong> 一覧は点数だけ。編集は非公開の sauna-cospa-src で行い、公開するとき本文だけを暗号化します。記事ページには点数と、購入者向けのパスフレーズ入力を出します。購入URLは <code>REVIEW_NOTE_URL</code>（空のあいだは「準備中」）です。公開リポジトリに平文の本文を置くと誰でも読めるためです。</p></aside>
+    <aside class="next"><span class="next-badge">検索用ページ</span><p><strong>サウナ大学の無料113レッスンと用語76語を、1ページずつのHTMLにしました（2026-11-29）。</strong> 作り直しは <code>python3 scripts/build_daigaku_pages.py</code> です。1つのURLだと検索に1ページ分しか出ないため。本番への反映は、この変更のマージ後です。</p></aside>
+    <aside class="next"><span class="next-badge">データ整備</span><p><strong>10月28日に追加した「さふぃスパ沖縄」の未反映分（正本データ・レビュー一覧・10項目別ランキング・地図）をそろえ、生成スクリプトを新URL（<code>/sauna-cospa/</code>）に対応させます。</strong> 続いて、地図の座標未登録施設の補完などを進めます。</p></aside>
+    <aside class="next"><span class="next-badge">組織移設 完了</span><p><strong>公開先を組織 <code>gomirachelin</code>（<code>https://gomirachelin.github.io/sauna-cospa/</code>）へ移設しました（2026-11-02）。</strong> 旧アドレス（<code>sauna-cospa.com</code>・<code>kenji0618y.github.io/sauna-cospa/</code>）からの自動転送も設定済みです。</p></aside>
+    <aside class="next"><span class="next-badge">完全無料化 完了</span><p><strong>独自ドメインを外してGitHub無料アドレスへ切り替え、ConoHa WINGの自動更新もOFFにしました（2026-10-22）。</strong> 契約満了日（WING：2027/7/1、ドメイン：2027/6/14）で自然に終了し、今後の維持費はゼロです。</p></aside>
+    <aside class="next"><span class="next-badge">地図更新済み</span><p><strong>ログイン不要の静的地図をGitHubへ追加しました（2026-09-06）。</strong> 47都道府県・174施設（うち109施設にピン表示）を確認し、全ページのメニューをGitHub内の地図へ接続しています。</p></aside>
+
+    <section>
+      <div class="section-head"><div><h2>移行の7フェーズ</h2><p class="hint">工程を押すと詳細が切り替わります</p></div></div>
+      <div class="timeline" id="timeline">
+        <button class="phase done" data-phase="0"><span class="phase-no">0 · 完了</span><span class="phase-name">準備</span><span class="phase-time">9月5日まで</span></button>
+        <button class="phase done" data-phase="1"><span class="phase-no">1 · 完了</span><span class="phase-name">棚卸し・保存</span><span class="phase-time">9月6日完了</span></button>
+        <button class="phase done" data-phase="2"><span class="phase-no">2 · 完了</span><span class="phase-name">GitHub補完</span><span class="phase-time">9月〜10月完了</span></button>
+        <button class="phase done" data-phase="3"><span class="phase-no">3 · 完了</span><span class="phase-name">テスト公開</span><span class="phase-time">10月6日まで</span></button>
+        <button class="phase done" data-phase="4"><span class="phase-no">4 · 完了</span><span class="phase-name">切替準備</span><span class="phase-time">10月6日完了</span></button>
+        <button class="phase done" data-phase="5"><span class="phase-no">5 · 完了</span><span class="phase-name">無料化・組織移設</span><span class="phase-time">11月5日監視完了</span></button>
+        <button class="phase done current" data-phase="6"><span class="phase-no">6 · 完了</span><span class="phase-name">ConoHa自動更新OFF</span><span class="phase-time">満了日で自然終了</span></button>
+      </div>
+      <div class="card phase-detail" aria-live="polite">
+        <div><span class="now-label" id="detailStatus">完了（自然満了待ち）</span><h3 id="detailTitle">ConoHa自動更新OFF・完全無料化</h3><p id="detailPurpose">ConoHa WINGの自動更新をOFFにし、維持費ゼロのGitHub無料アドレス（gomirachelin.github.io/sauna-cospa/）へ完全移行しました。</p></div>
+        <ul id="detailTasks"><li>✓ ConoHa WINGの自動更新をOFF（契約満了日 2027年7月1日で自然終了）</li><li>✓ 独自ドメイン sauna-cospa.com を外し無料アドレスへ移行（10月22日）</li><li>✓ ドメイン期限（2027年6月14日）まで新URLへ自動転送を設定</li><li>✓ 組織 gomirachelin/sauna-cospa へ移設（11月2日）</li><li>✓ Web主要データとWordPress DBをローカル保存済み</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><h2>半年の目安</h2><p class="hint">移行作業は予定より前倒しで完了し、通常運用に入っています</p></div></div>
+      <div class="month-road">
+        <div class="month"><b>1か月目（完了）</b><span>棚卸し・全バックアップ</span></div>
+        <div class="month"><b>2か月目（完了）</b><span>不足補完・データ正本化</span></div>
+        <div class="month"><b>3か月目（完了）</b><span>テスト公開・表示修正</span></div>
+        <div class="month"><b>4か月目（完了）</b><span>本番切替・無料アドレス化</span></div>
+        <div class="month"><b>5か月目（完了）</b><span>組織移設・30日監視完了</span></div>
+        <div class="month active"><b>現在（通常運用）</b><span>記事追加・座標補完・改善</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><h2>サイト改善ToDo</h2><p class="hint">移行後に進めるデータ整備・改善作業</p></div><div class="filters" aria-label="ToDo絞り込み"><button class="filter" data-filter="all" aria-pressed="true">すべて</button><button class="filter" data-filter="now" aria-pressed="false">データ整合・保存</button><button class="filter" data-filter="later" aria-pressed="false">表示・導線整理</button><button class="filter" data-filter="ongoing" aria-pressed="false">継続運用</button></div></div>
+      <div class="lanes">
+        <article class="card lane now-lane" data-group="now"><h3>優先A：データ整合・保存</h3><p class="lane-sub">正本データと各ページを一致させる</p><div class="task"><span class="dot"></span><p><strong>さふぃスパ沖縄を正本・一覧・10項目別・地図へ反映し、ランキング生成スクリプトを新URL対応にする</strong></p></div><div class="task"><span class="dot"></span><p>地図の座標未登録施設（残り65件）を補完</p></div><div class="task"><span class="dot"></span><p>施設数・閉店扱いを統一</p></div><div class="task"><span class="dot"></span><p>タイパ0.0の施設を確認</p></div><div class="task"><span class="dot"></span><p>Sheets全体を非公開バックアップ</p></div><div class="task"><span class="dot"></span><p>GASソースのGitHub公開承認</p></div><div class="task done"><span class="dot"></span><p>✓ 10評価項目⑤・⑦・⑧の定義を統一</p></div><div class="task done"><span class="dot"></span><p>✓ 重複投稿を旧URL履歴へ分離</p></div></article>
+        <article class="card lane later" data-group="later"><h3>優先B：表示・導線整理</h3><p class="lane-sub">読みやすさとページ整理</p><div class="task"><span class="dot"></span><p>未作成のレビュー本文2本（ふくの湯・オリエンタル3）を追加</p></div><div class="task"><span class="dot"></span><p>神戸サウナの重複リンク枠2組を1組に整理</p></div><div class="task"><span class="dot"></span><p>レビュー一覧を共通メニューへ追加するか検討</p></div><div class="task"><span class="dot"></span><p>サウナ大学の重複ページを整理</p></div><div class="task"><span class="dot"></span><p>スマホ確認後、一時ページ kekkon-check/ を削除</p></div><div class="task done"><span class="dot"></span><p>✓ 組織 gomirachelin の新URLへ全ページ統一</p></div><div class="task done"><span class="dot"></span><p>✓ ランキングをデータ1か所から更新</p></div></article>
+        <article class="card lane ongoing" data-group="ongoing"><h3>優先C：継続運用</h3><p class="lane-sub">更新しやすさと品質を保つ</p><div class="task"><span class="dot"></span><p>新規レビュー記事の追加と一覧生成</p></div><div class="task"><span class="dot"></span><p>新規施設を同じデータから各画面へ反映</p></div><div class="task"><span class="dot"></span><p>PC・スマホ表示と404を定期確認</p></div><div class="task"><span class="dot"></span><p>アクセス解析・問い合わせ・広告リンクを確認</p></div><div class="task"><span class="dot"></span><p>Amazonアソシエイト登録サイトURLの確認</p></div><div class="task"><span class="dot"></span><p>note公開後、経営ゼミのURLを sauna-daigaku.html の ZEMI_NOTE_URL に貼る</p></div><div class="task done"><span class="dot"></span><p>✓ 経営ゼミの概要公開と、ふるさと納税への導線（2026-11-27）。ハット比較ページは2026-11-29に外した</p></div></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><h2>完了したこと</h2><p class="hint">2026年11月6日時点</p></div></div>
+      <div class="done-list"><div class="done-item">✓ GAS地図 v91を公開</div><div class="done-item">✓ ログイン不要の静的地図を追加</div><div class="done-item">✓ 全ページを静的地図へ接続</div><div class="done-item">✓ 地図ピン109施設を登録</div><div class="done-item">✓ ランキングをrankings.jsonへ一本化</div><div class="done-item">✓ 10項目評価基準を明文化</div><div class="done-item">✓ Web 8,450ファイルを保存・検証</div><div class="done-item">✓ WordPress DB 18テーブルをSQL保存</div><div class="done-item">✓ サウナ大学画像35枚をGitHubへ移行</div><div class="done-item">✓ サウナ大学「次のレッスンへ」追加</div><div class="done-item">✓ 空レビュー10本に本文を追加</div><div class="done-item">✓ Amazon必須表記・Amazon枠を追加</div><div class="done-item">✓ ConoHa WING自動更新をOFF</div><div class="done-item">✓ 独自ドメインを外し維持費ゼロ化</div><div class="done-item">✓ さふぃスパ沖縄の記事を公開</div><div class="done-item">✓ 組織 gomirachelin/sauna-cospa へ移設</div><div class="done-item">✓ 旧URLから新URLへの自動転送を設定</div><div class="done-item">✓ 切替後の30日監視を完了</div></div>
+    </section>
+
+    <section class="gate" aria-label="進めない条件"><div><strong>バックアップなし</strong><br>削除・移動をしない</div><div><strong>CNAMEの無断追加禁止</strong><br>他サイトへの影響や費用発生を防ぐ</div><div><strong>重大な404や表示崩れ</strong><br>確認できるまで公開反映しない</div></section>
+    <footer>最終更新：2026-11-27 ｜ 詳細と判断理由は「GitHub移行ロードマップ.md」と「STATE.md」に記録</footer>
+  </main>
+
+  <script>
+    const phaseData = {
+      0: ["完了", "準備", "GitHubを作業の正本として使える状態にしました。", ["✓ GAS地図 v91を公開", "✓ 地図をGitHubメニューへ追加", "✓ AI共通ルールをAGENTS.mdへ一元化"]],
+      1: ["完了", "棚卸し・バックアップ", "Web主要データとDB SQLを保存・検証しました。完全スナップショットとの差10項目も記録済みです。", ["✓ 自動バックアップ状況を確認済み", "✓ Web 8,450ファイルを解凍・検証済み", "✓ WordPressデータベース18テーブルをSQL保存", "✓ DNS・メール・契約を記録", "✓ 公開差分を作成"]],
+      2: ["完了", "GitHub補完・整理", "公開差分を整理し、ランキングや地図のデータ正本化まで完了しました。", ["✓ Pages基本ファイルとWHYリンクを反映", "✓ サウナ大学画像35枚とHTML参照をGitHubへ移行", "✓ ログイン不要の静的地図を追加（109施設ピン登録）", "✓ ランキングを data/rankings.json に一本化", "✓ 重複URLを data/url-history.json に分離", "✓ GASソースを安全にローカル準備"]],
+      3: ["完了", "テスト公開", "PC・スマートフォンの両方で表示とリンクを確認しました。", ["✓ 公開方法を決定", "✓ トップ・CSS・メニューを確認", "✓ 未ログインで地図を開けることを確認", "✓ 390px幅で主要ページ・MENU開閉を確認", "✓ 404・問い合わせを確認", "✓ 内部参照のリンク切れ0を確認"]],
+      4: ["完了", "ドメイン切替準備", "DNS値と戻し方を記録し、安全に公開先を切り替えられる状態にしました。", ["✓ DNS値を保存", "✓ GitHub Pagesの設定と証明書を確認", "✓ 戻し方を「dns-mail-公開記録.md」に記録"]],
+      5: ["完了", "無料アドレス化・組織移設・30日監視", "維持費ゼロのGitHub無料アドレスへ移行し、組織 gomirachelin へ移設しました。", ["✓ GitHub Pagesへ切替（10月6日）", "✓ 独立リポジトリ sauna-cospa へ分離（10月8日）", "✓ 独自ドメインを外し無料アドレスへ移行（10月22日）", "✓ 組織 gomirachelin/sauna-cospa へ移設（11月2日）", "✓ 旧URL（sauna-cospa.com / kenji0618y）からの転送を設定", "✓ 30日監視を完了（〜11月5日）"]],
+      6: ["完了（自然満了待ち）", "ConoHa自動更新OFF・完全無料化", "ConoHa WINGの自動更新をOFFにし、維持費ゼロのGitHub無料アドレス（gomirachelin.github.io/sauna-cospa/）へ完全移行しました。", ["✓ ConoHa WINGの自動更新をOFF（契約満了日 2027年7月1日で自然終了）", "✓ 独自ドメイン sauna-cospa.com を外し無料アドレスへ移行（10月22日）", "✓ ドメイン期限（2027年6月14日）まで新URLへ自動転送を設定", "✓ 組織 gomirachelin/sauna-cospa へ移設（11月2日）", "✓ Web主要データとWordPress DBをローカル保存済み"]]
+    };
+    document.querySelectorAll(".phase").forEach(button => button.addEventListener("click", () => {
+      document.querySelectorAll(".phase").forEach(item => item.classList.remove("current"));
+      button.classList.add("current");
+      const item = phaseData[button.dataset.phase];
+      document.getElementById("detailStatus").textContent = item[0];
+      document.getElementById("detailTitle").textContent = item[1];
+      document.getElementById("detailPurpose").textContent = item[2];
+      document.getElementById("detailTasks").innerHTML = item[3].map(task => `<li>${task}</li>`).join("");
+    }));
+    document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
+      document.querySelectorAll(".filter").forEach(item => item.setAttribute("aria-pressed", "false"));
+      button.setAttribute("aria-pressed", "true");
+      document.querySelectorAll(".lane").forEach(lane => lane.hidden = button.dataset.filter !== "all" && lane.dataset.group !== button.dataset.filter);
+    }));
+  </script>
+</body>
+</html>

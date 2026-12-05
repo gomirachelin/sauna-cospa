@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "purpose": "WordPress由来の旧投稿URLを、現在使うURL一覧と分けて保存する履歴。公開転送ページは削除しない。",
+  "entries": [
+    {
+      "id": 456,
+      "slug": "オアシスサウナ-アスティル-2",
+      "title": "オアシスサウナ アスティル",
+      "link": "https://gomirachelin.github.io/sauna-cospa/%e3%82%aa%e3%82%a2%e3%82%b7%e3%82%b9%e3%82%b5%e3%82%a6%e3%83%8a-%e3%82%a2%e3%82%b9%e3%83%86%e3%82%a3%e3%83%ab-2/",
+      "date": "2026-08-08T18:27:18",
+      "type": "post",
+      "status": "redirect",
+      "canonicalSlug": "オアシスサウナ-アスティル",
+      "reason": "同一施設の重複投稿。本文は正式ページへ統合済み。"
+    },
+    {
+      "id": 452,
+      "slug": "上野ステーションホステル-オリエンタル2-2",
+      "title": "上野ステーションホステル オリエンタル2",
+      "link": "https://gomirachelin.github.io/sauna-cospa/%e4%b8%8a%e9%87%8e%e3%82%b9%e3%83%86%e3%83%bc%e3%82%b7%e3%83%a7%e3%83%b3%e3%83%9b%e3%82%b9%e3%83%86%e3%83%ab-%e3%82%aa%e3%83%aa%e3%82%a8%e3%83%b3%e3%82%bf%e3%83%ab2-2/",
+      "date": "2026-08-08T12:48:40",
+      "type": "post",
+      "status": "redirect",
+      "canonicalSlug": "上野ステーションホステル-オリエンタル2",
+      "reason": "同一施設の重複投稿。正式ページに本文がある。"
+    }
+  ]
+}

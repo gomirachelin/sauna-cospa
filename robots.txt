@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /sauna-cospa/admin/
+
+Sitemap: https://gomirachelin.github.io/sauna-cospa/sitemap.xml

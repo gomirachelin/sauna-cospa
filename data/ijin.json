@@ -1,0 +1,8 @@
+{
+  "title": "偉人たちの部屋",
+  "kicker": "Sauna University",
+  "plaque_en": "Portraits",
+  "lead": "サウナの形を作った人たちです。書いたことは、開いた出典にある事実だけにします。",
+  "note": "people が空、または published が true の人がいないあいだ、部屋のHTMLは作りません。入り口にもサイトマップにも出しません。足し方は docs/偉人候補.md にあります。",
+  "people": []
+}

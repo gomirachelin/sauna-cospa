@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "facility": "らかんの湯",
+      "item_url": "https://item.rakuten.co.jp/f412066-takeo/uay001/",
+      "status": "open",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "facility": "神戸サウナ",
+      "item_url": "https://item.rakuten.co.jp/f281000-kobe/c0020-4r/",
+      "status": "open",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "facility": "四日市温泉 おふろcafé 湯守座",
+      "item_url": "https://item.rakuten.co.jp/f242021-yokkaichi/onsendojo1-24/",
+      "status": "open",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "facility": "芦別温泉 おふろcafé 星遊館",
+      "item_url": "https://item.rakuten.co.jp/f012165-ashibetsu/53420019/",
+      "status": "open",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "facility": "吹上温泉保養センター 白銀荘",
+      "item_url": "https://item.rakuten.co.jp/f014605-kamifurano/55430995/",
+      "status": "open",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "facility": "北こぶし知床 ホテル&リゾート",
+      "item_url": "https://item.rakuten.co.jp/f015458-shari/1411162/",
+      "status": "open",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "facility": "KIKI知床 ナチュラルリゾート",
+      "item_url": "https://item.rakuten.co.jp/f015458-shari/1411205/",
+      "status": "open",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "facility": "ウェルビー福岡",
+      "item_url": "",
+      "status": "none",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "facility": "サウナと天然温泉 湯らっくす",
+      "item_url": "",
+      "status": "none",
+      "checked_at": "2026-12-05"
+    }
+  ]
+}
